@@ -10,20 +10,25 @@ export const guideCategories: GuideCategory[] = [
   {
     id: 'finding-a-clinic',
     title: 'Finding a clinic',
-    description: 'Compare a listing, a nearby clinic, urgent hours, and ratings before you call.',
+    description:
+      'Compare a listing, a nearby clinic, public or private care, fees, and a first visit for a child.',
     slugs: [
       'the-complete-guide-to-finding-and-comparing-a-dental-clinic',
       'how-to-find-a-nearby-dentist-clinic-that-fits-your-needs',
       'dental-clinic-open-now-common-questions-about-urgent-visits',
       'dental-clinic-ratings-checklist',
+      'government-vs-private-dental-clinic-malaysia',
+      'affordable-dental-care-malaysia-what-affects-price',
+      'childrens-dental-clinic-malaysia-first-visit',
     ],
   },
   {
     id: 'braces-and-retainers',
     title: 'Braces and retainers',
-    description: 'Compare brace types, wax, elastics, and how to keep the result.',
+    description: 'Compare braces and clear aligners, then wax, elastics, and retainers.',
     slugs: [
       'braces-options-compared',
+      'clear-aligners-vs-braces-malaysia',
       'conventional-vs-self-ligating-braces',
       'dental-wax-for-braces',
       'braces-elastics',
@@ -33,9 +38,10 @@ export const guideCategories: GuideCategory[] = [
   {
     id: 'tooth-and-gum-care',
     title: 'Tooth and gum care',
-    description: 'Plaque, stains, sensitivity, decay, and extra teeth.',
+    description: 'Plaque, scaling, stains, sensitivity, decay, and extra teeth.',
     slugs: [
       'plaque-on-teeth',
+      'dental-scaling-and-polishing-malaysia',
       'teeth-stains',
       'sensitive-teeth',
       'dental-caries-questions',
@@ -45,8 +51,9 @@ export const guideCategories: GuideCategory[] = [
   {
     id: 'treatment-and-scans',
     title: 'Treatment and scans',
-    description: 'Crowns, implants, and the questions to ask before a scan.',
+    description: 'Whitening, crowns, implants, and the questions to ask before a scan.',
     slugs: [
+      'teeth-whitening-malaysia-who-may-do-it',
       'crown-teeth',
       'dental-implant-vs-restorative-care',
       'cbct-dental-scan-questions',

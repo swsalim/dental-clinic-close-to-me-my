@@ -88,6 +88,24 @@ const GUIDE_ORDER_2026_10_23 = ['crown-teeth', 'teeth-stains'];
 /** Guides published 2026-10-26. */
 const GUIDE_ORDER_2026_10_26 = ['supernumerary-teeth', 'teeth-retainer'];
 
+/** Guides published 2026-11-24. */
+const GUIDE_ORDER_2026_11_24 = ['clear-aligners-vs-braces-malaysia'];
+
+/** Guides published 2026-11-25. */
+const GUIDE_ORDER_2026_11_25 = ['childrens-dental-clinic-malaysia-first-visit'];
+
+/** Guides published 2026-11-26. */
+const GUIDE_ORDER_2026_11_26 = ['government-vs-private-dental-clinic-malaysia'];
+
+/** Guides published 2026-11-27. */
+const GUIDE_ORDER_2026_11_27 = ['affordable-dental-care-malaysia-what-affects-price'];
+
+/** Guides published 2026-11-30. */
+const GUIDE_ORDER_2026_11_30 = ['dental-scaling-and-polishing-malaysia'];
+
+/** Guides published 2026-12-01. */
+const GUIDE_ORDER_2026_12_01 = ['teeth-whitening-malaysia-who-may-do-it'];
+
 const WORDS_PER_MINUTE = 200;
 
 const MONTHS = [
@@ -457,6 +475,12 @@ function guideOrderIndex(slug: string): number {
     GUIDE_ORDER_2026_10_22,
     GUIDE_ORDER_2026_10_23,
     GUIDE_ORDER_2026_10_26,
+    GUIDE_ORDER_2026_11_24,
+    GUIDE_ORDER_2026_11_25,
+    GUIDE_ORDER_2026_11_26,
+    GUIDE_ORDER_2026_11_27,
+    GUIDE_ORDER_2026_11_30,
+    GUIDE_ORDER_2026_12_01,
   ];
   let offset = 0;
 
