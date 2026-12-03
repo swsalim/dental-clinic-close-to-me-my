@@ -119,6 +119,14 @@ export default function RootLayout({
           data-site-id="6835de6cc1d791d83e38d6d1"
           strategy="lazyOnload"
         />
+        <Script
+          src="/fwg7tn/d.js"
+          defer
+          data-site="cs_pk_4801f7879a734dbbbf0826a4"
+          data-domains="dentalclinicclosetome.my"
+          data-api="/fwg7tn"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

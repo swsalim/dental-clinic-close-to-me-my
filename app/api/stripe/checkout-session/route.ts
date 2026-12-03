@@ -126,12 +126,18 @@ export async function POST(request: Request) {
       console.warn('Customer creation failed, proceeding with guest checkout:', customerError);
     }
 
-    // Prepare metadata for the session
+    // Prepare metadata for the session. One-time payment: no subscription_data.
+    const visitorId =
+      typeof body.crispstats_visitor_id === 'string' &&
+      /^[a-f0-9]{32}$/.test(body.crispstats_visitor_id)
+        ? body.crispstats_visitor_id
+        : undefined;
     const metadata: Record<string, string> = {
       name: body.name || '',
       clinic_name: body.clinic_name || '',
       email: body.email || '',
       clinic_id: clinic.id.toString(),
+      ...(visitorId ? { crispstats_visitor_id: visitorId } : {}),
     };
 
     // Create checkout session

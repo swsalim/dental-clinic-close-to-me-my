@@ -3,6 +3,10 @@ declare global {
     seline: {
       track: (eventName: string, properties?: Record<string, unknown>) => void;
     };
+    crispstats?: {
+      id?: () => Promise<string | undefined>;
+      identify?: (userId: string) => void;
+    };
   }
 }
 

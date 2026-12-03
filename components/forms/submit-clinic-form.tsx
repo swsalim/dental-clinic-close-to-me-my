@@ -345,10 +345,12 @@ export default function SubmitClinicForm({ states, areas }: Props) {
     });
     try {
       const newImages = await uploadOrderedNewImages(orderedImages, uploadImageToImageKit);
+      const visitorId = await window.crispstats?.id?.();
 
       const finalData = {
         ...formData,
         images: newImages,
+        ...(visitorId ? { crispstats_visitor_id: visitorId } : {}),
       };
 
       const res = await fetch('/api/stripe/checkout-session', {
