@@ -10,10 +10,9 @@ import {
   StateListing,
 } from '@/components/listing/pages/state-listing';
 
-export const revalidate = 2_592_000;
 export const dynamic = 'force-static';
-// Pages 2–3 are pre-built; later pages render on demand (noindex, follow).
-export const dynamicParams = true;
+// Pages 2–3 only. Higher /page/N URLs 404 (no on-demand ISR).
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const states = await getStateListings();

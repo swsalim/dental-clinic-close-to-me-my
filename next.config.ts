@@ -53,6 +53,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // LLM / crawler text surfaces: long CDN TTL; content updates on deploy or tag revalidation.
+        source: '/:path(llms.txt|llms-full.txt|llm.txt)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, s-maxage=2592000, stale-while-revalidate=86400',
+          },
+        ],
+      },
     ];
   },
   async redirects() {

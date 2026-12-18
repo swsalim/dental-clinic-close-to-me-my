@@ -13,7 +13,7 @@ import { siteConfig } from '@/config/site';
 import { getAllServicesCached } from '@/lib/data';
 import { imageKitUrl } from '@/lib/imagekit-url';
 import {
-  isPastLastPage,
+  isUnavailableListingPage,
   listingMetaTitle,
   listingRobots,
   listingTotalPages,
@@ -21,7 +21,12 @@ import {
   paginatedTitle,
   serviceListingDescription,
 } from '@/lib/listing/page-title';
-import { listingCanonicalPath, MAX_INDEXED_LISTING_PAGE } from '@/lib/listing/pagination';
+import {
+  listingCanonicalPath,
+  listingStaticTotalPages,
+  MAX_INDEXED_LISTING_PAGE,
+  MAX_STATIC_LISTING_PAGE,
+} from '@/lib/listing/pagination';
 import { MEDIA } from '@/lib/media-sizes';
 import { cn, getPagination } from '@/lib/utils';
 import { absoluteUrl } from '@/lib/utils';
@@ -62,14 +67,14 @@ export async function generateServiceListingMetadata(
   const perPage = 20;
   const { from, to } = getPagination(currentPage, perPage);
   const totalClinics = (await getClinicByServiceId(serviceData.id, from, to)).count || 0;
-  if (isPastLastPage(currentPage, totalClinics, perPage)) {
+  if (isUnavailableListingPage(currentPage, totalClinics, perPage, MAX_STATIC_LISTING_PAGE)) {
     notFound();
   }
 
   const title = paginatedTitle(
     `${serviceName}: Compare Dental Clinics`,
     currentPage,
-    listingTotalPages(totalClinics, perPage),
+    listingStaticTotalPages(listingTotalPages(totalClinics, perPage)),
   );
   const description = paginatedDescription(
     serviceListingDescription(serviceName, serviceData.description),
@@ -136,8 +141,8 @@ export async function ServiceListing({ serviceSlug, currentPage }: ServiceListin
 
   const clinics = clinicsResult.clinics || [];
   const totalClinics = clinicsResult.count || 0;
-  const totalPages = Math.ceil(totalClinics / limit);
-  if (isPastLastPage(currentPage, totalClinics, limit)) {
+  const totalPages = listingStaticTotalPages(Math.ceil(totalClinics / limit));
+  if (isUnavailableListingPage(currentPage, totalClinics, limit, MAX_STATIC_LISTING_PAGE)) {
     notFound();
   }
   const { name: serviceName } = serviceData;

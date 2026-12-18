@@ -10,8 +10,6 @@ import {
   type LocationScope,
 } from '@/lib/listing/location-filters';
 
-export const dynamic = 'force-dynamic';
-
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function scopeFrom(params: URLSearchParams): LocationScope | null {
@@ -60,9 +58,10 @@ export async function GET(request: Request) {
       },
       {
         headers: {
+          // Hours filters are visitor-local; everything else can sit on the CDN.
           'Cache-Control': filters.hours
             ? 'private, no-store'
-            : 'public, s-maxage=3600, stale-while-revalidate=86400',
+            : 'public, s-maxage=86400, stale-while-revalidate=604800',
         },
       },
     );

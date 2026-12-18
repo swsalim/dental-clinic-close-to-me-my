@@ -1,10 +1,27 @@
-/** 30 days. Page `export const revalidate` must be this numeric literal, not this import. */
+/**
+ * Data-cache TTL used by `unstable_cache` helpers (not page `export const revalidate`).
+ * Listing HTML is on-demand-only so Vercel does not time-expire ISR pages.
+ */
 export const LISTING_REVALIDATE_SECONDS = 2_592_000;
+
+/** Only these pages are indexable and statically generated for listing URLs. */
 export const MAX_INDEXED_LISTING_PAGE = 3;
 
-/** Page segments after the first, matching the indexed listing window. */
+/**
+ * Hard cap for `/page/N` listing routes. Higher pages 404 instead of on-demand
+ * ISR (crawlers were generating unbounded page variants and driving origin transfer).
+ * Deeper browsing uses the client location filters on page 1.
+ */
+export const MAX_STATIC_LISTING_PAGE = MAX_INDEXED_LISTING_PAGE;
+
+/** Page segments after the first, matching the static listing window. */
 export function extraListingPageParams(): string[] {
-  return Array.from({ length: MAX_INDEXED_LISTING_PAGE - 1 }, (_, index) => String(index + 2));
+  return Array.from({ length: MAX_STATIC_LISTING_PAGE - 1 }, (_, index) => String(index + 2));
+}
+
+/** Cap link-based pagination so we never point at uncapped `/page/N` routes. */
+export function listingStaticTotalPages(totalPages: number): number {
+  return Math.min(Math.max(1, totalPages), MAX_STATIC_LISTING_PAGE);
 }
 
 export function parsePageParam(page: string | string[] | undefined): number {

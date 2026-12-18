@@ -310,6 +310,22 @@ export function isPastLastPage(currentPage: number, totalItems: number, perPage:
 }
 
 /**
+ * True when the page should 404: past the data, or past the static `/page/N` cap
+ * (see MAX_STATIC_LISTING_PAGE). Import the cap at the call site for robots/UI.
+ */
+export function isUnavailableListingPage(
+  currentPage: number,
+  totalItems: number,
+  perPage: number,
+  maxStaticPage: number,
+): boolean {
+  if (currentPage > maxStaticPage) {
+    return true;
+  }
+  return isPastLastPage(currentPage, totalItems, perPage);
+}
+
+/**
  * Service list description, e.g. "Compare dental clinics offering Orthodontics:
  * braces, aligners, and bite correction. Compare hours, services, and contact details."
  * Service blurbs are stored as sentence fragments ending in a period.

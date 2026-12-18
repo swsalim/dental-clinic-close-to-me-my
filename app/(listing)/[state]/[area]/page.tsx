@@ -4,7 +4,6 @@ import { getAreaListings } from '@/helpers/areas';
 
 import { AreaListing, generateAreaListingMetadata } from '@/components/listing/pages/area-listing';
 
-export const revalidate = 2_592_000;
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 

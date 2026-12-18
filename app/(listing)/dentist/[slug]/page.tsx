@@ -93,7 +93,6 @@ export async function generateStaticParams() {
 
 // Force static generation - this ensures the page is generated at build time
 export const dynamic = 'force-static';
-export const revalidate = 2_592_000;
 export const dynamicParams = false;
 
 export default async function DentistPage({ params }: DentistPageProps) {

@@ -10,9 +10,14 @@ import { ArrowRight as ArrowRightIcon } from '@phosphor-icons/react/dist/ssr';
 import { siteConfig } from '@/config/site';
 
 import { getStateMetadataBySlugCached } from '@/lib/data';
-import { listingCanonicalPath, MAX_INDEXED_LISTING_PAGE } from '@/lib/listing/pagination';
 import {
-  isPastLastPage,
+  listingCanonicalPath,
+  listingStaticTotalPages,
+  MAX_INDEXED_LISTING_PAGE,
+  MAX_STATIC_LISTING_PAGE,
+} from '@/lib/listing/pagination';
+import {
+  isUnavailableListingPage,
   listingMetaTitle,
   listingRobots,
   listingTotalPages,
@@ -60,13 +65,13 @@ export async function generateStateDentistsListingMetadata(
   const copy = stateDentistsCopy(totalDoctors, stateData.name);
   // Must match the per-page limit used by StateDentistsListing.
   const perPage = 20;
-  if (isPastLastPage(currentPage, totalDoctors, perPage)) {
+  if (isUnavailableListingPage(currentPage, totalDoctors, perPage, MAX_STATIC_LISTING_PAGE)) {
     notFound();
   }
   const title = paginatedTitle(
     copy.title,
     currentPage,
-    listingTotalPages(totalDoctors, perPage),
+    listingStaticTotalPages(listingTotalPages(totalDoctors, perPage)),
   );
   const description = paginatedDescription(copy.description, currentPage, {
     perPage,
@@ -132,9 +137,12 @@ export async function StateDentistsListing({ state, currentPage }: StateDentists
 
   const doctors = doctorsResult.data;
   const totalDoctors = doctorsResult.count || 0;
-  const totalPages = Math.ceil(totalDoctors / limit);
+  const totalPages = listingStaticTotalPages(Math.ceil(totalDoctors / limit));
 
-  if (currentPage > totalPages && totalPages > 0) {
+  if (
+    isUnavailableListingPage(currentPage, totalDoctors, limit, MAX_STATIC_LISTING_PAGE) ||
+    (currentPage > totalPages && totalPages > 0)
+  ) {
     notFound();
   }
 

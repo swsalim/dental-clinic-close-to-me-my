@@ -1,5 +1,14 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 
+import { MAX_STATIC_LISTING_PAGE } from '@/lib/listing/pagination';
+
+function revalidateListingPages(basePath: string) {
+  revalidatePath(basePath, 'page');
+  for (let page = 2; page <= MAX_STATIC_LISTING_PAGE; page += 1) {
+    revalidatePath(`${basePath}/page/${page}`, 'page');
+  }
+}
+
 /**
  * Refresh one clinic and the listing pages that include it.
  * Does not touch the shared `clinics` tag, which would rebuild the directory.
@@ -15,13 +24,15 @@ export function revalidateClinicPage(input: {
 
   for (const slug of slugs) {
     revalidateTag(`clinic-${slug}`);
-    revalidatePath(`/place/${slug}`);
+    revalidatePath(`/place/${slug}`, 'page');
   }
 
   if (input.stateSlug) {
-    revalidatePath(`/${input.stateSlug}`);
+    // Location catalog + hub data for this state only (not the shared `clinics` tag).
+    revalidateTag(`state-${input.stateSlug}`);
+    revalidateListingPages(`/${input.stateSlug}`);
     if (input.areaSlug) {
-      revalidatePath(`/${input.stateSlug}/${input.areaSlug}`);
+      revalidateListingPages(`/${input.stateSlug}/${input.areaSlug}`);
     }
   }
 }

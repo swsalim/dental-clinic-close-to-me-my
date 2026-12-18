@@ -221,7 +221,9 @@ export async function getLocationCatalog(scope: LocationScope): Promise<Location
 
   return unstable_cache(() => loadLocationCatalog(scope), cacheKey(scope), {
     revalidate: 2_592_000,
-    tags: ['clinics', `state-${scope.stateSlug}`],
+    // Prefer `state-{slug}` invalidation from revalidateClinicPage over a
+    // shared `clinics` tag, which would rebuild every location catalog.
+    tags: [`state-${scope.stateSlug}`],
   })();
 }
 

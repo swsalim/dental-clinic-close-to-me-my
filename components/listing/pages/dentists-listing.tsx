@@ -8,10 +8,15 @@ import { ArrowRight as ArrowRightIcon } from '@phosphor-icons/react/dist/ssr';
 
 import { siteConfig } from '@/config/site';
 
-import { listingCanonicalPath, MAX_INDEXED_LISTING_PAGE } from '@/lib/listing/pagination';
+import {
+  listingCanonicalPath,
+  listingStaticTotalPages,
+  MAX_INDEXED_LISTING_PAGE,
+  MAX_STATIC_LISTING_PAGE,
+} from '@/lib/listing/pagination';
 import {
   countedPlaceTitle,
-  isPastLastPage,
+  isUnavailableListingPage,
   listingMetaTitle,
   listingRobots,
   listingTotalPages,
@@ -43,13 +48,13 @@ export async function generateDentistsListingMetadata(currentPage: number): Prom
 
   // Must match the per-page limit used by DentistsListing.
   const perPage = 20;
-  if (isPastLastPage(currentPage, totalDoctors, perPage)) {
+  if (isUnavailableListingPage(currentPage, totalDoctors, perPage, MAX_STATIC_LISTING_PAGE)) {
     notFound();
   }
   const title = paginatedTitle(
     countedPlaceTitle(totalDoctors, 'Dentist', 'Malaysia'),
     currentPage,
-    listingTotalPages(totalDoctors, perPage),
+    listingStaticTotalPages(listingTotalPages(totalDoctors, perPage)),
   );
   const description = paginatedDescription(
     'Find dentists across Malaysia. Browse by state, city, or clinic to find a dentist near you. Information includes clinic locations and contact details.',
@@ -105,7 +110,10 @@ export async function DentistsListing({ currentPage }: DentistsListingProps) {
   // Check the range first: Supabase throws (PGRST103) for an offset past the
   // last row, which would turn an out-of-range page into a 500 instead of a 404.
   // getDoctors() is the same cached call generateMetadata uses.
-  if (currentPage > 1 && isPastLastPage(currentPage, (await getDoctors()).count || 0, limit)) {
+  if (
+    currentPage > 1 &&
+    isUnavailableListingPage(currentPage, (await getDoctors()).count || 0, limit, MAX_STATIC_LISTING_PAGE)
+  ) {
     notFound();
   }
 
@@ -114,7 +122,7 @@ export async function DentistsListing({ currentPage }: DentistsListingProps) {
 
   const doctors = doctorsResult.data;
   const totalDoctors = doctorsResult.count || 0;
-  const totalPages = Math.ceil(totalDoctors / limit);
+  const totalPages = listingStaticTotalPages(Math.ceil(totalDoctors / limit));
 
   if (currentPage > totalPages && totalPages > 0) {
     notFound();

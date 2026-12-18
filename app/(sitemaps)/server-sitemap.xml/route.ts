@@ -16,7 +16,6 @@ interface SitemapEntry {
   lastmod: string;
 }
 
-export const revalidate = 2_592_000;
 
 function sitemapLastmod(...values: Array<string | null | undefined>): string {
   let latest = 0;

@@ -21,14 +21,19 @@ import { getLocationFacetsSafe } from '@/lib/listing/location-clinic-index';
 import { listingClinicFromPage } from '@/lib/listing/location-filters';
 import {
   countedPlaceTitle,
-  isPastLastPage,
+  isUnavailableListingPage,
   listingMetaTitle,
   listingRobots,
   listingTotalPages,
   paginatedDescription,
   paginatedTitle,
 } from '@/lib/listing/page-title';
-import { listingCanonicalPath, MAX_INDEXED_LISTING_PAGE } from '@/lib/listing/pagination';
+import {
+  listingCanonicalPath,
+  listingStaticTotalPages,
+  MAX_INDEXED_LISTING_PAGE,
+  MAX_STATIC_LISTING_PAGE,
+} from '@/lib/listing/pagination';
 import { resolveMediaUrl } from '@/lib/media';
 import { MEDIA } from '@/lib/media-sizes';
 import { absoluteUrl, cn, getPagination } from '@/lib/utils';
@@ -73,12 +78,12 @@ export async function generateAreaListingMetadata(
   }
 
   const clinicCount = areaData.total_clinics ?? 0;
-  if (isPastLastPage(currentPage, clinicCount, limit)) {
+  if (isUnavailableListingPage(currentPage, clinicCount, limit, MAX_STATIC_LISTING_PAGE)) {
     notFound();
   }
   const glance = await getHubGlance('area', areaData.id);
 
-  const totalPages = listingTotalPages(clinicCount, limit);
+  const totalPages = listingStaticTotalPages(listingTotalPages(clinicCount, limit));
   const title = paginatedTitle(
     countedPlaceTitle(clinicCount, 'Dental Clinic', `${areaData.name}, ${areaData.state.name}`),
     currentPage,
@@ -178,8 +183,8 @@ export async function AreaListing({ state, area, currentPage }: AreaListingProps
       label: service.name,
     })),
   ]);
-  const totalPages = Math.ceil(totalClinics / limit);
-  if (isPastLastPage(currentPage, totalClinics, limit)) {
+  const totalPages = listingStaticTotalPages(Math.ceil(totalClinics / limit));
+  if (isUnavailableListingPage(currentPage, totalClinics, limit, MAX_STATIC_LISTING_PAGE)) {
     notFound();
   }
 
