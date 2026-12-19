@@ -24,7 +24,6 @@ import {
 import { MEDIA } from '@/lib/media-sizes';
 import { cn } from '@/lib/utils';
 
-import { AffiliateAd } from '@/components/ads/affiliate-ad';
 import { ClinicResultGrid } from '@/components/listing/location/clinic-result-grid';
 import { LocationFilterPanel } from '@/components/listing/location/location-filter-panel';
 import { Button } from '@/components/ui/button';

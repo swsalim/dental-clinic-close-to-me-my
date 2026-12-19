@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import Container from '@/components/ui/container';
 import Logo from '@/components/ui/logo';
 
-import { advertiseNavItem, isNavItemActive, primaryNavItems } from './site-links';
+import { isNavItemActive, primaryNavItems } from './site-links';
 
 export { primaryNavItems as navItems } from './site-links';
 
@@ -73,7 +73,7 @@ export default function Navbar() {
                       className={linkClass}>
                       {item.name}
                     </Link>
-                    <div className="invisible absolute left-0 top-full z-20 w-72 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="invisible absolute right-0 top-full z-20 w-72 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                       <ul className="rounded-lg border border-gray-200 bg-white p-2 shadow-lg dark:border-gray-700 dark:bg-gray-900">
                         {guideCategories.map((category) => (
                           <li key={category.id}>
@@ -97,17 +97,6 @@ export default function Navbar() {
               })}
             </ul>
 
-            <Link
-              href={advertiseNavItem.href}
-              prefetch={false}
-              aria-current={isNavItemActive(pathname, advertiseNavItem) ? 'page' : undefined}
-              className={cn(
-                'ml-2 inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-gray-900 transition-colors duration-150 hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:translate-y-px dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:hover:border-gray-500 dark:hover:bg-gray-800 dark:focus-visible:ring-offset-gray-900',
-                isNavItemActive(pathname, advertiseNavItem) &&
-                  'dark:bg-blue-950/40 border-blue-300 bg-blue-50 text-blue-800 dark:border-blue-700 dark:text-blue-200',
-              )}>
-              Advertise
-            </Link>
           </nav>
         </div>
 

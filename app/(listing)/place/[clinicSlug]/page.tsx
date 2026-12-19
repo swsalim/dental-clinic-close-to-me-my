@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import nextDynamic from 'next/dynamic';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -21,13 +20,11 @@ import { buildFullAddress } from '@/lib/build-full-address';
 import { getClinicBySlugCached } from '@/lib/data';
 import { getOutboundRel } from '@/lib/listing/outbound-rel';
 import { buildClinicDescription, buildClinicTitle } from '@/lib/listing/page-title';
-import { MEDIA } from '@/lib/media-sizes';
 import { absoluteUrl } from '@/lib/utils';
 
 import { getClinicListings } from '@/helpers/clinics';
 import { getServiceIcon } from '@/helpers/services';
 
-import { AffiliateAd } from '@/components/ads/affiliate-ad';
 import { ClinicStatus } from '@/components/clinic-status';
 import TikTok from '@/components/icons/tiktok';
 import { BookAppointmentButton } from '@/components/listing/book-appointment-button';
@@ -500,27 +497,6 @@ export default async function ClinicPage({ params }: ClinicPageProps) {
                 </article>
               )}
 
-              {!isFeatured && (
-                <div className="mx-auto mb-10 max-w-2xl">
-                  <AffiliateAd>
-                    <a
-                      href="https://invl.me/clo4xl2"
-                      className="hover:!border-b-transparent"
-                      target="_blank"
-                      rel="nofollow noopener noreferrer"
-                    >
-                      <Image
-                        src="/images/product-philips-soniccare-wide.webp"
-                        alt="Philips Sonicare Wide"
-                        width={MEDIA.adLeaderboard.width}
-                        height={MEDIA.adLeaderboard.height}
-                        sizes={MEDIA.adLeaderboard.sizes}
-                        className="m-0 h-auto w-full object-contain"
-                      />
-                    </a>
-                  </AffiliateAd>
-                </div>
-              )}
               <Prose className="space-y-8">
                 {parsedClinic.description && (
                   <article>

@@ -1,11 +1,7 @@
 import React from 'react';
 
-import Image from 'next/image';
-
 import type { ListingClinic } from '@/lib/listing/location-filters';
-import { MEDIA } from '@/lib/media-sizes';
 
-import { AffiliateAd } from '@/components/ads/affiliate-ad';
 import { LazyAdsArticle } from '@/components/ads/lazy-ads-article';
 import { ClinicCard } from '@/components/cards/clinic-card';
 import {
@@ -40,28 +36,7 @@ export function ClinicResultGrid({
       ) : null}
       {clinics.map((clinic, index) => (
         <React.Fragment key={clinic.slug || `${clinic.name}-${index}`}>
-          {index === 5 ? (
-            <div className="flex flex-col items-center justify-center gap-2 text-center">
-              <AffiliateAd>
-                <a
-                  href="https://invl.me/clnlab2"
-                  className="hover:!border-b-transparent"
-                  target="_blank"
-                  rel="nofollow noopener noreferrer">
-                  <Image
-                    src="/images/total-image-2.jpg"
-                    alt="Total Image"
-                    width={MEDIA.adGrid.width}
-                    height={MEDIA.adGrid.height}
-                    quality={85}
-                    sizes={MEDIA.adGrid.sizes}
-                    className="m-0 h-auto w-full object-cover"
-                  />
-                </a>
-              </AffiliateAd>
-            </div>
-          ) : null}
-          {index !== 5 && (index + 1) % 6 === 0 ? <LazyAdsArticle /> : null}
+          {(index + 1) % 6 === 0 ? <LazyAdsArticle /> : null}
           <ClinicCard
             slug={clinic.slug}
             name={clinic.name}

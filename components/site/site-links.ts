@@ -6,7 +6,6 @@ import type { ElementType } from 'react';
 import {
   BookOpen as BookOpenIcon,
   MapPin as MapPinIcon,
-  Megaphone as MegaphoneIcon,
   Plus as PlusIcon,
   Stethoscope as StethoscopeIcon,
 } from '@phosphor-icons/react/dist/ssr';
@@ -78,7 +77,6 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     title: 'For clinics',
     links: [
       { label: 'Submit a listing', href: '/submit' },
-      { label: 'Advertise with us', href: '/advertise-with-us' },
     ],
   },
   {
@@ -93,14 +91,6 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     ],
   },
 ];
-
-export const advertiseNavItem = {
-  name: 'Advertise',
-  href: '/advertise-with-us',
-  description: 'Premium visibility for clinic owners',
-  icon: MegaphoneIcon,
-  matchPaths: ['/advertise-with-us'],
-} satisfies SiteNavItem;
 
 export function isNavItemActive(pathname: string | null, item: SiteNavItem): boolean {
   if (!pathname) return false;

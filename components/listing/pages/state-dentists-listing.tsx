@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -25,13 +24,11 @@ import {
   paginatedTitle,
 } from '@/lib/listing/page-title';
 import { stateDentistsCopy } from '@/lib/listing/state-dentists-copy';
-import { MEDIA } from '@/lib/media-sizes';
 import { absoluteUrl, getPagination } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 
 import { getDoctorsByState } from '@/helpers/doctors';
 
-import { AffiliateAd } from '@/components/ads/affiliate-ad';
 import { LazyAdsArticle } from '@/components/ads/lazy-ads-article';
 import { DoctorCard } from '@/components/cards/doctor-card';
 import BreadcrumbJsonLd from '@/components/structured-data/breadcrumb-json-ld';
@@ -253,33 +250,7 @@ export async function StateDentistsListing({ state, currentPage }: StateDentists
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                       {doctors.map((doctor, index) => (
                         <React.Fragment key={doctor.id}>
-                          {index === 5 && (
-                            <div className="flex flex-col items-center justify-center gap-2 text-center">
-                              <AffiliateAd>
-                                <a
-                                  href="https://invl.me/clnlab2"
-                                  className="hover:!border-b-transparent"
-                                  target="_blank"
-                                  rel="nofollow noopener noreferrer"
-                                >
-                                  <Image
-                                    src="/images/total-image-2.jpg"
-                                    alt="Total Image"
-                                    width={MEDIA.adGrid.width}
-                                    height={MEDIA.adGrid.height}
-                                    priority
-                                    quality={85}
-                                    sizes={MEDIA.adGrid.sizes}
-                                    className="m-0 h-auto w-full object-cover"
-                                    style={{
-                                      objectPosition: 'center center',
-                                    }}
-                                  />
-                                </a>
-                              </AffiliateAd>
-                            </div>
-                          )}
-                          {index !== 5 && (index + 1) % 6 == 0 && <LazyAdsArticle />}
+                          {(index + 1) % 6 == 0 && <LazyAdsArticle />}
                           <DoctorCard doctor={doctor} />
                         </React.Fragment>
                       ))}

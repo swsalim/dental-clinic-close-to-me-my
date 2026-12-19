@@ -10,9 +10,9 @@ import { List as Menu, X } from '@phosphor-icons/react/dist/ssr';
 import { guideCategories, guideCategoryHref } from '@/lib/guide-categories';
 import { cn } from '@/lib/utils';
 
-import { advertiseNavItem, isNavItemActive, primaryNavItems } from './site-links';
+import { isNavItemActive, primaryNavItems } from './site-links';
 
-const mobileNavItems = [...primaryNavItems, advertiseNavItem];
+const mobileNavItems = [...primaryNavItems];
 
 export default function NavMobile() {
   const [open, setOpen] = useState(false);
